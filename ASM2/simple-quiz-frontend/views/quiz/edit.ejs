@@ -1,0 +1,109 @@
+<%# EJS Content - Được render bởi HBS Layout (main.hbs) %>
+
+<h2 class="mb-4">Edit Quiz</h2>
+
+<form action="/quizzes/<%= quiz._id %>?_method=PUT" method="POST">
+  <div class="mb-3">
+    <label for="title" class="form-label">Quiz Title:</label>
+    <input
+      type="text"
+      class="form-control"
+      id="title"
+      name="title"
+      value="<%= quiz.title %>"
+      required
+    />
+  </div>
+
+  <div class="mb-3">
+    <label for="description" class="form-label">Description:</label>
+    <textarea
+      class="form-control"
+      id="description"
+      name="description"
+      rows="3"
+    ><%= quiz.description || '' %></textarea>
+  </div>
+
+  <hr class="my-4" />
+  <h4>Existing Questions</h4>
+  
+  <% if (quiz.questions && quiz.questions.length > 0) { %>
+    <div class="mb-3">
+      <% quiz.questions.forEach((q, idx) => { %>
+        <div class="card mb-2">
+          <div class="card-body py-2">
+            <strong>Q<%= idx + 1 %>:</strong> <%= q.text || q %>
+            <input type="hidden" name="existingQuestions[]" value="<%= q._id || q %>" />
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p class="text-muted">No questions in this quiz yet.</p>
+  <% } %>
+
+  <hr class="my-4" />
+  <h4>Add New Questions</h4>
+  <p class="text-muted">Add more questions to this quiz</p>
+
+  <div id="questions-container">
+    <!-- New question items will be added here -->
+  </div>
+
+  <button type="button" class="btn btn-outline-success mb-3" id="add-question-btn">
+    + Add Question
+  </button>
+
+  <div class="mt-4">
+    <button type="submit" class="btn btn-primary">Update Quiz</button>
+    <a href="/quizzes/<%= quiz._id %>" class="btn btn-secondary ms-2">Cancel</a>
+  </div>
+</form>
+
+<script>
+  let questionIndex = 0;
+
+  function addQuestionForm() {
+    const container = document.getElementById('questions-container');
+    const questionHtml = `
+      <div class="card mb-3 question-item" data-index="${questionIndex}">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <span>New Question ${questionIndex + 1}</span>
+          <button type="button" class="btn btn-sm btn-danger remove-question-btn">Remove</button>
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label class="form-label">Question Text:</label>
+            <input type="text" class="form-control" name="newQuestions[${questionIndex}][text]" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Options (comma separated):</label>
+            <input type="text" class="form-control" name="newQuestions[${questionIndex}][options]" 
+                   placeholder="Option A, Option B, Option C, Option D" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Keywords (comma separated):</label>
+            <input type="text" class="form-control" name="newQuestions[${questionIndex}][keywords]" 
+                   placeholder="keyword1, keyword2" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Correct Answer Index (0-based):</label>
+            <input type="number" class="form-control" name="newQuestions[${questionIndex}][correctAnswerIndex]" 
+                   min="0" value="0" required />
+          </div>
+        </div>
+      </div>
+    `;
+    container.insertAdjacentHTML('beforeend', questionHtml);
+    questionIndex++;
+  }
+
+  document.getElementById('add-question-btn').addEventListener('click', addQuestionForm);
+
+  document.getElementById('questions-container').addEventListener('click', function(e) {
+    if (e.target.classList.contains('remove-question-btn')) {
+      e.target.closest('.question-item').remove();
+    }
+  });
+</script>

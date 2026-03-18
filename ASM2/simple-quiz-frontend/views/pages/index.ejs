@@ -1,0 +1,102 @@
+<%# EJS Content - Được render bởi HBS Layout (main.hbs) %>
+
+<!-- Hero Section -->
+<div class="text-center mb-5">
+  <h1 class="display-4 fw-bold text-primary">
+    <i class="bi bi-question-circle-fill me-3"></i>Simple Quiz App
+  </h1>
+  <p class="lead text-muted">Create, manage, and take quizzes with ease</p>
+</div>
+
+<!-- Stats Cards -->
+<div class="row g-4 mb-5">
+  <div class="col-md-6">
+    <div class="card h-100 border-0 shadow-sm">
+      <div class="card-body text-center py-5">
+        <div class="display-1 text-primary mb-3">
+          <i class="bi bi-collection"></i>
+        </div>
+        <h3 class="card-title">Quizzes</h3>
+        <p class="card-text text-muted">
+          Create and manage your quiz collections
+        </p>
+        <div class="d-flex justify-content-center gap-2">
+          <a href="/quizzes" class="btn btn-outline-primary">
+            <i class="bi bi-list me-1"></i>View All
+          </a>
+          <a href="/quizzes/create" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>Create New
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card h-100 border-0 shadow-sm">
+      <div class="card-body text-center py-5">
+        <div class="display-1 text-success mb-3">
+          <i class="bi bi-patch-question"></i>
+        </div>
+        <h3 class="card-title">Questions</h3>
+        <p class="card-text text-muted">Build your question bank for quizzes</p>
+        <div class="d-flex justify-content-center gap-2">
+          <a href="/questions" class="btn btn-outline-success">
+            <i class="bi bi-list me-1"></i>View All
+          </a>
+          <a href="/questions/create" class="btn btn-success">
+            <i class="bi bi-plus-lg me-1"></i>Create New
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Features Section -->
+<div class="row g-4">
+  <div class="col-12">
+    <h2 class="text-center mb-4">Features</h2>
+  </div>
+  <div class="col-md-4">
+    <div class="text-center">
+      <div
+        class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+        style="width: 80px; height: 80px"
+      >
+        <i class="bi bi-pencil-square text-primary fs-2"></i>
+      </div>
+      <h5>Easy Creation</h5>
+      <p class="text-muted">
+        Create questions with multiple options and set correct answers easily
+      </p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="text-center">
+      <div
+        class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+        style="width: 80px; height: 80px"
+      >
+        <i class="bi bi-tags text-success fs-2"></i>
+      </div>
+      <h5>Keywords & Search</h5>
+      <p class="text-muted">
+        Tag questions with keywords for easy filtering and searching
+      </p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="text-center">
+      <div
+        class="bg-info bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+        style="width: 80px; height: 80px"
+      >
+        <i class="bi bi-collection text-info fs-2"></i>
+      </div>
+      <h5>Quiz Management</h5>
+      <p class="text-muted">
+        Organize questions into quizzes and manage them efficiently
+      </p>
+    </div>
+  </div>
+</div>

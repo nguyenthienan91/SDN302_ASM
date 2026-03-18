@@ -1,0 +1,55 @@
+<header>
+  <nav class='navbar navbar-expand-lg navbar-dark bg-primary'>
+    <div class='container'>
+      <a class='navbar-brand' href='/'>
+        <i class='bi bi-question-circle-fill me-2'></i>Simple Quiz
+      </a>
+      <button
+        class='navbar-toggler'
+        type='button'
+        data-bs-toggle='collapse'
+        data-bs-target='#navbarNav'
+      >
+        <span class='navbar-toggler-icon'></span>
+      </button>
+      <div class='collapse navbar-collapse' id='navbarNav'>
+        <ul class='navbar-nav me-auto'>
+          <li class='nav-item'>
+            <a class='nav-link' href='/'>
+              <i class='bi bi-house-door me-1'></i>Home
+            </a>
+          </li>
+          <li class='nav-item dropdown'>
+            <a
+              class='nav-link dropdown-toggle'
+              href='#'
+              role='button'
+              data-bs-toggle='dropdown'
+            >
+              <i class='bi bi-collection me-1'></i>Quizzes
+            </a>
+            <ul class='dropdown-menu'>
+              <li><a class='dropdown-item' href='/quizzes'>All Quizzes</a></li>
+              <li><a class='dropdown-item' href='/quizzes/create'>Create Quiz</a></li>
+            </ul>
+          </li>
+          <li class='nav-item dropdown'>
+            <a
+              class='nav-link dropdown-toggle'
+              href='#'
+              role='button'
+              data-bs-toggle='dropdown'
+            >
+              <i class='bi bi-patch-question me-1'></i>Questions
+            </a>
+            <ul class='dropdown-menu'>
+              <li><a class='dropdown-item' href='/questions'>All Questions</a></li>
+              <li><a class='dropdown-item' href='/questions/create'>Create
+                  Question</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

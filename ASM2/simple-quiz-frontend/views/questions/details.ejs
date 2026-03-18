@@ -1,0 +1,28 @@
+<%# EJS Content - Được render bởi HBS Layout (main.hbs) %>
+
+<h2 class="mb-4"><%= question.text %></h2>
+
+<div class="list-group mb-4">
+  <% question.options.forEach((option, index) => { %>
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+      <%= option %>
+      <% if (index === question.correctAnswerIndex) { %>
+        <span class="text-success fw-bold">(Correct)</span>
+      <% } %>
+    </div>
+  <% }) %>
+</div>
+
+<% if (question.keywords && question.keywords.length > 0) { %>
+  <div class="mb-4">
+    <strong>Keywords:</strong>
+    <% question.keywords.forEach(keyword => { %>
+      <span class="badge bg-secondary me-1"><%= keyword %></span>
+    <% }) %>
+  </div>
+<% } %>
+
+<div>
+  <a href="/questions/<%= question._id %>/edit" class="btn btn-warning">Edit Question</a>
+  <a href="/questions" class="btn btn-secondary ms-2">Back to List</a>
+</div>

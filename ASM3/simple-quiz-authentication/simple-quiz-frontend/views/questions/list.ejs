@@ -1,0 +1,22 @@
+<%# EJS Content - Được render bởi HBS Layout (main.hbs) %>
+
+<h2 class="mb-3">Questions</h2>
+<a href="/questions/create" class="btn btn-primary mb-4">Create New Question</a>
+
+<% if (questions.length === 0) { %>
+  <p class="text-muted">No questions found. Create one!</p>
+<% } %>
+
+<div class="list-group">
+  <% questions.forEach(q => { %>
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+      <a href="/questions/<%= q._id %>" class="text-decoration-none"><%= q.text %></a>
+      <div>
+        <a href="/questions/<%= q._id %>/edit" class="btn btn-warning btn-sm me-2">Edit</a>
+        <form method="POST" action="/questions/<%= q._id %>?_method=DELETE" style="display:inline;">
+          <button class="btn btn-danger btn-sm">Delete</button>
+        </form>
+      </div>
+    </div>
+  <% }) %>
+</div>

@@ -1,0 +1,92 @@
+<%# EJS Content - Được render bởi HBS Layout (main.hbs) %>
+
+<h2 class="mb-4">Create New Quiz</h2>
+
+<form action="/quizzes/create" method="POST">
+  <div class="mb-3">
+    <label for="title" class="form-label">Quiz Title:</label>
+    <input type="text" class="form-control" id="title" name="title" required />
+  </div>
+
+  <div class="mb-3">
+    <label for="description" class="form-label">Description:</label>
+    <textarea
+      class="form-control"
+      id="description"
+      name="description"
+      rows="3"
+    ></textarea>
+  </div>
+
+  <hr class="my-4" />
+  <h4>Questions</h4>
+  <p class="text-muted">Add questions to this quiz (optional)</p>
+
+  <div id="questions-container">
+    <!-- Question items will be added here -->
+  </div>
+
+  <button
+    type="button"
+    class="btn btn-outline-success mb-3"
+    id="add-question-btn"
+  >
+    + Add Question
+  </button>
+
+  <div class="mt-4">
+    <button type="submit" class="btn btn-primary">Create Quiz</button>
+    <a href="/quizzes" class="btn btn-secondary ms-2">Cancel</a>
+  </div>
+</form>
+
+<script>
+  let questionIndex = 0
+
+  function addQuestionForm() {
+    const container = document.getElementById('questions-container')
+    const questionHtml = `
+      <div class="card mb-3 question-item" data-index="${questionIndex}">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <span>Question ${questionIndex + 1}</span>
+          <button type="button" class="btn btn-sm btn-danger remove-question-btn">Remove</button>
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label class="form-label">Question Text:</label>
+            <input type="text" class="form-control" name="questions[${questionIndex}][text]" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Options (comma separated):</label>
+            <input type="text" class="form-control" name="questions[${questionIndex}][options]" 
+                   placeholder="Option A, Option B, Option C, Option D" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Keywords (comma separated):</label>
+            <input type="text" class="form-control" name="questions[${questionIndex}][keywords]" 
+                   placeholder="keyword1, keyword2" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Correct Answer Index (0-based):</label>
+            <input type="number" class="form-control" name="questions[${questionIndex}][correctAnswerIndex]" 
+                   min="0" value="0" required />
+          </div>
+        </div>
+      </div>
+    `
+    container.insertAdjacentHTML('beforeend', questionHtml)
+    questionIndex++
+  }
+
+  document
+    .getElementById('add-question-btn')
+    .addEventListener('click', addQuestionForm)
+
+  document
+    .getElementById('questions-container')
+    .addEventListener('click', function (e) {
+      if (e.target.classList.contains('remove-question-btn')) {
+        e.target.closest('.question-item').remove()
+      }
+    })
+</script>
